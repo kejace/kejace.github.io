@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-10T00:00:00+00:00",
+  "revision": "main",
+  "base_commit": "",
+  "scope": "tetrahedron-obstructions",
+  "files": {},
+  "root_headers": [],
+  "audited_declarations": [],
+  "evidence": {},
+  "full_build": false,
+  "appendix_audit_counts": {},
+  "shared_construction_audit": {},
+  "comparator_scope": []
+}

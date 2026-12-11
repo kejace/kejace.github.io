@@ -1,0 +1,223 @@
+{
+  "kind": "discrete",
+  "roots": {
+    "IntegrableSystems.Simplex.FourSimplex.Refactorization.canonicalProduct": [
+      "def:lax-operator"
+    ],
+    "IntegrableSystems.Simplex.FourSimplex.PathsRegular": [
+      "def:paths-regular"
+    ],
+    "IntegrableSystems.Simplex.FourSimplex.Refactorization.Refactorizes": [
+      "def:refactorizes"
+    ],
+    "IntegrableSystems.Simplex.FourSimplex.Refactorization.canonicalProduct_paths": [
+      "thm:canonicalProduct-paths"
+    ],
+    "IntegrableSystems.Simplex.FourSimplex.Refactorization.fourSimplex_of_refactorization": [
+      "thm:foursimplex-of-refactorization"
+    ],
+    "IntegrableSystems.Simplex.FourSimplex.Refactorization.fourSimplex_of_injective": [
+      "thm:foursimplex-of-injective"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.linear": [
+      "def:parameters"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.inverseLinear": [
+      "def:linear-part"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.inverseLinear_linear": [
+      "thm:inverseLinear-linear"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.step": [
+      "def:step-map"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.step_raisesPrefix": [
+      "thm:step-raises-prefix"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.localLift": [
+      "def:local-lift"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.localLift_fixed": [
+      "thm:localLift-fixed"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.localLift_unique": [
+      "thm:localLift-unique"
+    ],
+    "IntegrableSystems.Simplex.FormalRhoOne.det_eq_of_localEquation_eq_diag": [
+      "thm:det-constraint"
+    ],
+    "IntegrableSystems.Simplex.Tetrahedron.Concrete.tetrahedron_via_refactorization": [
+      "thm:tetrahedron-rho-one"
+    ],
+    "IntegrableSystems.Simplex.Tetrahedron.Concrete.FactorChart": [
+      "def:factor-chart"
+    ],
+    "IntegrableSystems.Simplex.Tetrahedron.Concrete.frontProduct": [
+      "def:front-product"
+    ],
+    "IntegrableSystems.Simplex.Tetrahedron.Concrete.parameters_eq_of_product_eq": [
+      "thm:parameters-eq-of-product-eq"
+    ],
+    "IntegrableSystems.Simplex.Tetrahedron.Concrete.canonical_injOn": [
+      "thm:canonical-injOn"
+    ],
+    "IntegrableSystems.Simplex.Tetrahedron.Concrete.canonical_not_injective": [
+      "thm:canonical-not-injective"
+    ],
+    "IntegrableSystems.CubeType.schwarzianBKP": [
+      "def:schwarzian-bkp"
+    ],
+    "IntegrableSystems.CubeType.schwarzianBKP_multiAffine": [
+      "thm:schwarzian-bkp-multiaffine"
+    ],
+    "IntegrableSystems.CubeType.schwarzianBKP_top_depends_on_x₁": [
+      "thm:schwarzian-bkp-obstruction"
+    ],
+    "IntegrableSystems.CubeType.schwarzianBKP_top_depends_on_x₁_regular": [
+      "thm:schwarzian-bkp-obstruction-regular"
+    ],
+    "IntegrableSystems.Simplex.CoordinatewiseMatrixRigidity.Obeys": [
+      "def:obeys"
+    ],
+    "IntegrableSystems.Simplex.CoordinatewiseMatrixRigidity.nine": [
+      "thm:nine-entries"
+    ],
+    "IntegrableSystems.Simplex.CoordinatewiseMatrixRigidity.twice": [
+      "thm:coordinatewise-twice"
+    ],
+    "IntegrableSystems.Simplex.CoordinatewiseMatrixRigidity.involutive_of_faithful": [
+      "thm:involutive-of-faithful"
+    ],
+    "IntegrableSystems.Simplex.CoordinatewiseMatrixRigidity.not_faithful": [
+      "thm:not-faithful"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.GaugeRigid": [
+      "def:gauge-rigid"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.tetrahedron_of_gaugeRigid": [
+      "thm:tetrahedron-of-gaugeRigid"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.gaugeRigid_diag": [
+      "thm:gaugeRigid-diag"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.FibreIsOrbit": [
+      "def:fibreIsOrbit"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.fibreIsOrbit_of_omega6": [
+      "thm:fibreIsOrbit-of-omega6"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.not_fibreIsOrbit_of_slot1_a": [
+      "lem:not-fibreIsOrbit-slot1"
+    ],
+    "IntegrableSystems.Simplex.GaugeClass2.omega6_iff_fibreIsOrbit": [
+      "thm:omega6-iff-fibreIsOrbit"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronColDirEtale.finite_formallyEtale_mvPolynomial_bijective": [
+      "thm:vasconcelos-rigidity"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronColDirEtale.finite_formallyEtale_affinePlane_bijective": [
+      "thm:etale-affine-plane"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.setMixedVolume": [
+      "def:set-mixed-volume"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.polytopeCharacteristicMV": [
+      "def:polytope-characteristic-mv"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.d0F": [
+      "def:d0-matrices"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.d0R": [
+      "def:d0-matrices"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.b0F": [
+      "def:b0-matrices"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.b0R": [
+      "def:b0-matrices"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.d0T": [
+      "def:d0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.d0D2": [
+      "def:d0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.d0D3": [
+      "def:d0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.b0B1": [
+      "def:b0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.b0B2": [
+      "def:b0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.b0B3": [
+      "def:b0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.b0B4": [
+      "def:b0-polytopes"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.thm_polytopes_d0": [
+      "thm:polytopes-d0"
+    ],
+    "IntegrableSystems.Simplex.TetrahedronPolytopes.thm_polytopes_b0": [
+      "thm:polytopes-b0"
+    ]
+  },
+  "required_nodes": [
+    "def:tetrahedron-equation",
+    "def:n-simplex-equation",
+    "def:lax-operator",
+    "def:paths-regular",
+    "def:refactorizes",
+    "thm:canonicalProduct-paths",
+    "thm:foursimplex-of-refactorization",
+    "thm:foursimplex-of-injective",
+    "def:parameters",
+    "def:linear-part",
+    "thm:inverseLinear-linear",
+    "def:step-map",
+    "thm:step-raises-prefix",
+    "def:local-lift",
+    "thm:localLift-fixed",
+    "thm:localLift-unique",
+    "thm:det-constraint",
+    "thm:tetrahedron-rho-one",
+    "def:factor-chart",
+    "def:front-product",
+    "thm:parameters-eq-of-product-eq",
+    "thm:canonical-injOn",
+    "thm:canonical-not-injective",
+    "def:schwarzian-bkp",
+    "thm:schwarzian-bkp-multiaffine",
+    "thm:schwarzian-bkp-obstruction",
+    "thm:schwarzian-bkp-obstruction-regular",
+    "prop:gauge-not-unique",
+    "def:obeys",
+    "thm:nine-entries",
+    "thm:coordinatewise-twice",
+    "thm:involutive-of-faithful",
+    "thm:not-faithful",
+    "def:gauge-rigid",
+    "thm:tetrahedron-of-gaugeRigid",
+    "thm:gaugeRigid-diag",
+    "def:fibreIsOrbit",
+    "thm:fibreIsOrbit-of-omega6",
+    "lem:not-fibreIsOrbit-slot1",
+    "thm:omega6-iff-fibreIsOrbit",
+    "thm:vasconcelos-rigidity",
+    "thm:etale-affine-plane",
+    "def:set-mixed-volume",
+    "def:polytope-characteristic-mv",
+    "def:d0-matrices",
+    "def:b0-matrices",
+    "def:d0-polytopes",
+    "def:b0-polytopes",
+    "thm:polytopes-d0",
+    "thm:polytopes-b0"
+  ],
+  "source_hashes": {},
+  "kernel": "lean",
+  "grouped_original_nodes": {},
+  "excluded": []
+}
