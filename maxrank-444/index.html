@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The maximal rank of a 4 &times; 4 &times; 4 tensor is eight</title>
+<meta name="description" content="Paper, Lean 4 formalization, and interactive playgrounds for MaxR_K(4,4,4) = 8 over algebraically closed fields of characteristic zero and real M_2(C) slice-space bounds.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="viz.css">
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>The maximal rank of a 4 &times; 4 &times; 4 tensor is eight</h1>
+<p class="author">Kristoffer Josefsson, 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.04416v1">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04416v1">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000149&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/maxrank-444">Lean source</a> | <a href="#playground">Playgrounds</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>The maximal rank of a 4&nbsp;&times;&nbsp;4&nbsp;&times;&nbsp;4 tensor over an algebraically closed field of characteristic zero is eight, one more than the generic rank. Exterior multiplication on two generators attains the bound. For the upper bound we show that every four-dimensional matrix space lies in the span of eight rank-one matrices. The main construction uses a rank-one perturbation of a cyclic slice to obtain five terms. A binary Pfaffian selects a plane on which a residual pencil can be reduced to three terms. When the plane contains no cyclic vector, the determinant surface supplies a different decomposition. Over &#8477;, we also prove that every four-slice family of realified 2&nbsp;&times;&nbsp;2 complex matrices, and every real four-dimensional matrix space in <em>M</em><sub>4</sub>(&#8477;) containing an invertible slice and preserving a real plane, has real tensor rank at most eight.</p>
+<p>Read the full 27-page paper on <a href="https://hexagonmath.org/2612.04416v1">HexagonMath (2612.04416v1)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.04416v1">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>The complex equality MaxR<sub>&#8450;</sub>(4,&nbsp;4,&nbsp;4)&nbsp;=&nbsp;8 and the real-rank theorems of Section&nbsp;10 are formalized in Lean&nbsp;4.36 with Mathlib, with no <code>sorry</code> and only the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. The repository is registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000149&amp;version=1">Palomar Registry (PALOMAR-2026-12-18-000149)</a>, cross-checked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against the self-contained specification in <a href="https://github.com/kejace/maxrank-444/blob/main/Challenge.lean"><code>Challenge.lean</code></a>.</p>
+<ul class="theorems">
+<li>Theorem 1.1 (complex maximal rank = 8): <code>Maxrank444Challenge.exactMaxRank_444_eight</code></li>
+<li>Section 10 (real <em>M</em><sub>2</sub>(&#8450;) universal bound &le; 8): <code>Maxrank444Challenge.m2c_universal_real_rank_le_eight</code></li>
+<li>Section 10 (real invariant-plane bound &le; 8): <code>Maxrank444.real_invariant_plane_rank_le_eight</code></li>
+</ul>
+
+<hr>
+
+<section id="playground" aria-label="Interactive playgrounds">
+
+  <section class="viz-block" id="viz-mr444-quartic">
+    <h2>Interactive Figure 1 &middot; Determinantal Quartic Strata &amp; 5 + 3 Rank-1 Perturbation Lab</h2>
+    <p class="viz-sub">Choose the sharp rank-8 exterior-algebra witness <strong>B1: T* = &Lambda;(&#8450;<sup>2</sup>)</strong> or any of the other non-square-free determinantal quartic strata <em>f</em><sub><em>C</em></sub>(<em>x</em>) = det(&sum; <em>x</em><sub><em>i</em></sub><em>A</em><sub><em>i</em></sub>) in &#8473;<sup>3</sup>. Drag the surface on the left to orbit <em>V</em>(<em>f</em><sub><em>C</em></sub>), steer the pencil &ell;(&theta;), and increase the <strong>rank-1 perturbation <em>t</em> &middot; <em>uv</em><sup>&top;</sup></strong> to watch coalesced eigenvalues shatter into 4 simple roots on &#8450; &mdash; the geometric core of the <strong>5 + 3 decomposition</strong> (4 diagonal units + subtracted rank-1 slice + 3 terms for the residual 3&nbsp;&times;&nbsp;3 pencil).</p>
+    <div class="viz-controls">
+      <span class="viz-control"><label>Quartic stratum</label><span class="viz-pills" id="mr444-stratum-pills"></span></span>
+    </div>
+    <div class="viz-controls">
+      <span class="viz-control">
+        <label for="mr444-t-slider">Rank-1 perturbation <em>t</em></label>
+        <input id="mr444-t-slider" type="range" min="0" max="1" step="0.02" value="0">
+        <span class="viz-val" id="mr444-t-val">0.00</span>
+      </span>
+      <span class="viz-control">
+        <label for="mr444-ang-slider">Pencil angle &theta;</label>
+        <input id="mr444-ang-slider" type="range" min="0" max="6.28" step="0.05" value="0.65">
+        <span class="viz-val" id="mr444-ang-val">37&deg;</span>
+      </span>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-stage">
+        <canvas id="mr444-canvas-3d" aria-label="WebGL2 copperplate determinantal quartic surface and pencil line"></canvas>
+        <span class="viz-stage-hint">WebGL2 Copperplate &middot; Drag to orbit V(f_C) &sub; &#8477;&sup3;</span>
+      </div>
+      <div class="viz-stage">
+        <canvas id="mr444-canvas-roots" aria-label="Complex generalized eigenvalues of the 4x4 pencil"></canvas>
+        <span class="viz-stage-hint">Complex &lambda;-plane (4 roots)</span>
+      </div>
+    </div>
+    <div class="viz-grid" style="margin-top:0.8rem">
+      <div class="viz-metric">
+        <div class="k">Active Stratum &amp; Factorization</div>
+        <div class="v" id="mr444-factor"></div>
+        <div class="viz-note" id="mr444-desc"></div>
+      </div>
+      <div class="viz-metric">
+        <div class="k">Root Separation &amp; Rank-&le; 8 Mechanism</div>
+        <div style="margin:4px 0 6px"><span class="viz-badge bad" id="mr444-status">REPEATED ROOT</span></div>
+        <div class="v" id="mr444-gap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz-block" id="viz-mr444-witness">
+    <h2>Interactive Figure 2 &middot; Sharp Rank-8 Witness T* = &Lambda;(&#8450;<sup>2</sup>): Explicit 8-Term Decomposition</h2>
+    <p class="viz-sub">Toggle any subset of the <strong>8 exact integer rank-1 outer products</strong> <em>u</em><sub><em>j</em></sub> &otimes; <em>v</em><sub><em>j</em></sub> &otimes; <em>w</em><sub><em>j</em></sub> from Proposition&nbsp;2.5 (<em>T</em>* = (<em>I</em>, <em>N</em>, <em>P</em>, <em>D</em>), where <em>N</em> = <em>E</em><sub>13</sub> + <em>E</em><sub>24</sub>, <em>P</em> = <em>E</em><sub>14</sub>, <em>D</em> = <em>E</em><sub>12</sub> &minus; <em>E</em><sub>34</sub>). All 8 terms assemble <em>T</em>* entry-by-entry over &#8484; with zero residual, while Proposition&nbsp;2.5 proves no 7-term decomposition exists over any field.</p>
+    <div class="viz-controls">
+      <span class="viz-control"><label>Rank-1 terms</label><span class="viz-pills" id="mr444-term-pills"></span></span>
+      <span class="viz-control"><span class="viz-pills" id="mr444-term-presets"></span></span>
+    </div>
+    <div class="viz-grid" style="margin-bottom:0.8rem">
+      <div class="viz-metric">
+        <div class="k">Active Rank-1 Summands</div>
+        <div style="margin:4px 0 6px"><span class="viz-badge ok" id="mr444-w-badge">8 / 8 &middot; EXACT MATCH</span></div>
+        <div class="v" id="mr444-w-summary"></div>
+      </div>
+      <div class="viz-metric">
+        <div class="k">Factor Table (u<sub>j</sub>, v<sub>j</sub>, w<sub>j</sub>)</div>
+        <div id="mr444-w-factors" class="viz-factors"></div>
+      </div>
+    </div>
+    <div class="viz-slices-grid" id="mr444-w-slices"></div>
+  </section>
+
+  <section class="viz-block" id="viz-mr444-cube">
+    <h2>Interactive Figure 3 &middot; Tri-Mode 4 &times; 4 &times; 4 Tensor Slice Inspector</h2>
+    <p class="viz-sub">Inspect the active 4&nbsp;&times;&nbsp;4&nbsp;&times;&nbsp;4 tensor from Figure&nbsp;1 across Mode&nbsp;A, Mode&nbsp;B, and Mode&nbsp;C slices (including the live rank-1 perturbation <em>t</em> &middot; <em>uv</em><sup>&top;</sup> applied above). Deficient modes or identically singular modes immediately drop the rank below&nbsp;8 (Propositions&nbsp;2.2 &amp;&nbsp;2.4).</p>
+    <div class="viz-controls">
+      <span class="viz-control"><label>Mode</label><span class="viz-pills" id="mr444-mode-pills"></span></span>
+      <span class="viz-control"><label>Slice</label><span class="viz-pills" id="mr444-slice-pills"></span></span>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-metric">
+        <div class="k">4 &times; 4 Slice Matrix</div>
+        <div class="viz-mat" id="mr444-slice-mat"></div>
+      </div>
+      <div class="viz-metric">
+        <div class="k">Three-Mode Determinantal Quartic Profile (at t = 0)</div>
+        <div class="v" id="mr444-slice-modes"></div>
+        <div class="viz-note">Once a 4D matrix space contains <em>I</em> and a cyclic slice <em>M</em>, subtracting a general self-adjoint rank-1 matrix splits <em>M</em> into simple spectrum (5 terms), and a binary Pfaffian selects a kernel plane on which the residual 3&nbsp;&times;&nbsp;3 pencil takes 3 more terms.</div>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1&ndash;&sect;2 &middot; Slices, pencils, and a sharp example:</strong> Pencil diagonalization, the three-slice bound &le; 7, identically singular mode reduction, and the sharp rank-8 witness <em>T</em>* = &Lambda;(&#120130;<sup>2</sup>) over any field (Proposition&nbsp;2.5).</li>
+<li><strong>&sect;3 &middot; Spaces of derogatory matrices:</strong> Bounding three-dimensional spaces of bounded rank and ruling out four-dimensional spaces in which every matrix is derogatory, yielding a cyclic slice <em>M</em> alongside <em>I</em>.</li>
+<li><strong>&sect;4 &middot; A criterion for an eight-term decomposition:</strong> Self-adjoint rank-one perturbation of a cyclic slice gives five terms; a binary Pfaffian selects a kernel plane that lifts to common left and right null lines, leaving a 3&nbsp;&times;&nbsp;3 residual pencil.</li>
+<li><strong>&sect;5&ndash;&sect;6 &middot; Degenerate Pfaffians &amp; the quotient cubic:</strong> Complete resolution of degenerate binary Pfaffians and repeated eigenvalues of the residual 3&nbsp;&times;&nbsp;3 quotient cubic.</li>
+<li><strong>&sect;7&ndash;&sect;9 &middot; Non-cyclic kernel planes &amp; determinant surfaces:</strong> Obstruction analysis for kernel planes without cyclic vectors, and direct eight-term decompositions from a repeated plane (&sect;8) and from the square of an irreducible quadratic (&sect;9).</li>
+<li><strong>&sect;10 &middot; Real rank of complex 2&nbsp;&times;&nbsp;2 slice spaces:</strong> Unconditional real tensor rank bound &le; 8 for every four-slice family in <em>M</em><sub>2</sub>(&#8450;) &hookrightarrow; <em>M</em><sub>4</sub>(&#8477;) and every real four-dimensional matrix space in <em>M</em><sub>4</sub>(&#8477;) containing an invertible slice and preserving a real plane.</li>
+<li><strong>&sect;11 &middot; Open questions:</strong> The two remaining real strata for full MaxR<sub>&#8477;</sub>(4,&nbsp;4,&nbsp;4)&nbsp;=&nbsp;8 (non-<em>M</em><sub>2</sub>(&#8450;) real spaces with nonpositive Pfaffian discriminant and real division spaces).</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/maxrank-444">github.com/kejace/maxrank-444</a></address></footer>
+<script src="copper-quartic.js"></script>
+<script src="maxrank444-viz.js"></script>
+</body>
+</html>
