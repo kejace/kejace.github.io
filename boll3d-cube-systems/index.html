@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Parametric rigidity and non-autonomous cube systems consistent around the four-cube</title>
+<meta name="description" content="Paper and Lean 4 formalization for parametric rigidity of Schwarzian BKP, bilinear Miwa 2-cocycles, and the exact 165/39 untwisted eight-face 3D Boll census.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<style>
+  .back-link { margin: 0.4rem 0 0; font-size: 0.9rem; }
+</style>
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>Parametric rigidity and non-autonomous cube systems consistent around the four-cube</h1>
+<p class="author">Kristoffer Josefsson, 13 December 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.05016">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.05016">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000141&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/boll3d-cube-systems">Lean source</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>We investigate parameter-dependent and non-autonomous eight-face multiaffine systems on the three-cube that are consistent around the four-cube, extending the autonomous symmetry-free classification toward a three-dimensional analogue of Adler&ndash;Bobenko&ndash;Suris spectral deformations and Boll&rsquo;s asymmetric quad systems.</p>
+<p>First, we establish a diagonal specialization bridge from Zariski-generically consistent polynomial parametric rules to the autonomous list and prove exact all-order smooth-at-diagonal deformation laws across all seven irreducible autonomous families. Second, allowing degeneration on parameter diagonals, we prove a complete bilinear Miwa 2-cocycle theorem over every infinite field, unifying singular-diagonal Date&ndash;Jimbo&ndash;Miwa discrete BKP with non-gauge smooth-at-diagonal Miwa rules. Third, we prove complementary unconditional rigidity theorems for Schwarzian BKP in the 14-dimensional SL<sub>2</sub>-invariant space over arbitrary parameter sets and on the three (&Zopf;/2)<sup>3</sup>-orbits of sBKP without SL<sub>2</sub>-invariance. Finally, placing eight independent equations on the facets of {0, 1}<sup>4</sup>, we classify the 10-dimensional eight-face Miwa cocycle-gauge torus, construct a 9-dimensional PGL<sub>2</sub><sup>3</sup> two-twist sBKP family, characterize the 142/256 pure-affine systems, the exact affine&ndash;edge-quadric coupling law, an 11-coordinate mixed Miwa&ndash;binomial family, and all 275 quartic binomial supports into 18 hyperoctahedral orbits, and establish the unconditional exact arbitrary-parameter untwisted seven-label census over every field of characteristic zero: precisely 165 of 7<sup>8</sup> = 5,764,801 eight-face words and 39 of 7<sup>4</sup> = 2,401 opposite-equal words admit a four-dimensionally consistent system.</p>
+<p>Read the full 20-page paper on <a href="https://hexagonmath.org/2612.05016">HexagonMath (2612.05016)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.05016">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>All theorems in Sections&nbsp;2&ndash;6 (with the autonomous classification clause of Theorem&nbsp;2.2 verified in the companion repository <code>kejace/c4-classification</code>) are formalized in Lean&nbsp;4.36 with Mathlib (zero <code>sorry</code>, standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> only) and registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000141&amp;version=1">Palomar Registry (PALOMAR-2026-12-20-000141)</a>, independently rechecked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against <a href="https://github.com/kejace/boll3d-cube-systems/blob/main/Challenge.lean"><code>Challenge.lean</code></a>:</p>
+<ul class="theorems">
+<li>Theorem 2.2 (diagonal specialization bridge): <code>Boll3DChallenge.thm_diag_specialization_bridge</code></li>
+<li>Theorem 3.1 (Date&ndash;Jimbo&ndash;Miwa &amp; smooth-diagonal Miwa 2-cocycle): <code>thm_djm_miwa</code>, <code>thm_smooth_diag_miwa</code>, <code>thm_miwa8_cocycle</code></li>
+<li>Theorem 4.2 (unconditional sBKP-support polynomial rigidity): <code>thm_sbkp_support_poly_rigid</code></li>
+<li>Theorem 5.6 (mixed affine&ndash;edge coupling &amp; sBKP&ndash;Miwa obstruction): <code>thm_mixed_aff_edge</code>, <code>thm_mixed_sbkp_miwa_obstruction</code></li>
+<li>Theorem 6.3 (exact arbitrary-parameter untwisted census = 165 / = 39): <code>thm_untwisted_eightFace_exact_census</code>, <code>thm_untwisted_oppositeEqual_exact_census</code></li>
+</ul>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1&ndash;&sect;2 &middot; Parametric setup &amp; smooth-at-diagonal deformations:</strong> Diagonal specialization bridge and exact all-order smooth-at-diagonal deformation laws across all seven irreducible autonomous families.</li>
+<li><strong>&sect;3 &middot; Bilinear Miwa 2-cocycle &amp; degree-&le; 2 dichotomy:</strong> Complete bilinear Miwa 2-cocycle classification unifying Date&ndash;Jimbo&ndash;Miwa discrete BKP and smooth-diagonal Miwa rules, plus the degree-&le; 2 (&minus;,&minus;,&minus;) dichotomy.</li>
+<li><strong>&sect;4 &middot; Unconditional rigidity of Schwarzian BKP:</strong> Global rigidity in the 14-dimensional SL<sub>2</sub>-invariant space over arbitrary parameter sets (including elliptic curves) and support-only rigidity without SL<sub>2</sub>-invariance.</li>
+<li><strong>&sect;5 &middot; Eight-face non-autonomous systems:</strong> 10D Miwa cocycle-gauge torus, 9D two-twist sBKP family, 142/256 pure-affine classification, affine&ndash;edge coupling law, 11-coordinate MBBB Miwa&ndash;binomial family, and 275-support / 18-orbit quartic binomial classification.</li>
+<li><strong>&sect;6&ndash;&sect;7 &middot; Exact untwisted census &amp; open problems:</strong> Zero-gap partition of all 7<sup>8</sup> = 5,764,801 eight-face words (165 consistent) and 7<sup>4</sup> = 2,401 opposite-equal words (39 consistent), guarded vertex-cap contrast, and three open fronts toward full 3D Boll classification.</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/boll3d-cube-systems">github.com/kejace/boll3d-cube-systems</a></address></footer>
+</body>
+</html>

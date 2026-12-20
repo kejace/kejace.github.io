@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Nonexistence of essential four-dimensional scalar lattice equations consistent around the five-cube</title>
+<meta name="description" content="Paper and Lean 4 formalization proving unconditional nonexistence of essential autonomous four-dimensional scalar polynomial equations consistent around the five-cube.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<style>
+  .back-link { margin: 0.4rem 0 0; font-size: 0.9rem; }
+</style>
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>Nonexistence of essential four-dimensional scalar lattice equations consistent around the five-cube</h1>
+<p class="author">Kristoffer Josefsson, 8 December 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.05014">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.05014">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000142&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/c5-nonexistence">Lean source</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>We prove that no autonomous scalar polynomial equation on the vertices of the four-dimensional unit cube is both essential&mdash;depending nontrivially on all sixteen vertices and genuinely four-dimensional&mdash;and multidimensionally consistent around the five-dimensional cube over an algebraically closed field of characteristic zero. Unlike earlier negative results, we assume no discrete cube symmetry, no multiaffinity or degree bound, and no regular constant background. The proof reduces arbitrary-degree consistency via cleared-face factorizations, Hamming-layer projection, and corner-reversal duality to a finite hierarchy of singular-jet and two-lag pencil obstructions, closing every stratum unconditionally.</p>
+<p>Read the full 29-page paper on <a href="https://hexagonmath.org/2612.05014">HexagonMath (2612.05014)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.05014">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>The entire unconditional nonexistence theorem is formalized and kernel-checked in Lean&nbsp;4.36 with Mathlib (1,067 module files, zero <code>sorry</code>, standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> only) and registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000142&amp;version=1">Palomar Registry (PALOMAR-2026-12-20-000142)</a>, independently rechecked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against <a href="https://github.com/kejace/c5-nonexistence/blob/main/Challenge.lean"><code>Challenge.lean</code></a>:</p>
+<ul class="theorems">
+<li>Main Theorem (unconditional nonexistence of essential 5-cube-consistent scalar polynomial equations on the 4-cube): <code>no_bhcc_poly</code></li>
+</ul>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1&ndash;&sect;2 &middot; Five-cube consistency &amp; arbitrary-degree setup:</strong> Polynomial consistency around the five-cube without symmetry, degree, or multiaffinity hypotheses, and cleared-face factorizations.</li>
+<li><strong>&sect;3&ndash;&sect;4 &middot; Hamming-layer reduction, constant-root elimination, &amp; corner reversal:</strong> Reduction to the split-layer hierarchy (Branch&nbsp;I, World&nbsp;II, double-pole reversal directly into the singular sector).</li>
+<li><strong>&sect;5&ndash;&sect;6 &middot; Singular-jet strata &amp; two-lag pencil obstructions:</strong> Complete closure of all singular-support cells via shared cleared-face factors, two-lag centered-pencil transfer, and layer exhaustion.</li>
+<li><strong>&sect;7 &middot; Context &amp; open boundaries:</strong> Contrast with non-scalar, non-cubic-stencil, multivalued, and positive-characteristic integrable lattices.</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/c5-nonexistence">github.com/kejace/c5-nonexistence</a></address></footer>
+</body>
+</html>
