@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Linearisability of higher-dimensional dispersionless Hirota equations</title>
+<meta name="description" content="Paper, Lean 4 formalization, and interactive playgrounds for higher-dimensional dispersionless Hirota linearisability (d >= 5), two-flat hyperplane sections of LG(n,2n), conformal flatness, real forms, and raw-C^3 degenerate-symbol linearisation (rank G >= 5).">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="viz.css">
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>Linearisability of higher-dimensional dispersionless Hirota equations: two-flat hyperplane sections of Lagrangian Grassmannians</h1>
+<p class="author">Kristoffer Josefsson, 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.04867v1">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04867v1">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000118&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/fkn-5d-linearizability">Lean source</a> | <a href="#playground">Playgrounds</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>Nondegenerate second-order dispersionless Hirota-type equations <em>F</em>(<em>D</em><sup>2</sup><em>u</em>) = 0 admit rich integrable families in dimensions 3 and 4, whereas Ferapontov, Kruglikov, and Novikov (2021) conjectured that every nondegenerate integrable equation in dimension <em>d</em> &ge; 5 is linearisable. We resolve this conjecture over &#8450;, and over &#8477; under the complexified (or, for indefinite symbols, real) three-phase Gibbons&ndash;Tsarev test, via a direct geometric argument bypassing the four-dimensional classification.</p>
+<p>First, for every <em>n</em> &ge; 4 and &#120130; &isin; {&#8450;, &#8477;}, finite-type prolongation classifies all regular <em>C</em><sup>4</sup> nondegenerate <em>two-flat</em> germs <em>X</em> &sub; Sym<sub><em>n</em></sub>(&#120130;) up to Sp(2<em>n</em>, &#120130;) as the Cayley pencil <em>P</em><sub><em>c</em>,<em>J</em></sub>(<em>U</em>) = 0; globally over &#8450;, nondegenerate two-flat symplectic Monge&ndash;Amp&egrave;re hyperplane sections of LG(<em>n</em>, 2<em>n</em>) form exactly two Sp(2<em>n</em>, &#8450;)-orbits, {tr <em>U</em> = 0} and {det <em>U</em> = 1}, for which we establish real descent and classify all real forms. Second, we deduce an all-<em>n</em> &ge; 4 conformal-flatness criterion and prove linearisability for every <em>d</em> &ge; 5 directly from the three-phase Gibbons&ndash;Tsarev test: a double-pole factorisation along &langle;<em>x</em>, <em>y</em>&rangle;<sub><em>G</em></sub> = 0 together with irreducibility of the space of isotropic two-planes in &#8450;<sup><em>d</em></sup> for <em>d</em> &ge; 5 (unlike four dimensions, where it splits into two disjoint rulings) forces two-flatness and <em>c</em> = 0. Finally, bypassing <em>G</em><sup>&minus;1</sup> and fourth-order prolongation, we prove a raw-<em>C</em><sup>3</sup> degenerate-symbol theorem for every <em>d</em> &ge; 5 and rank <em>G</em>(<em>p</em>) &ge; 5: the cleared five-term Gibbons&ndash;Tsarev identity forces local linearisation by a single constant real symmetric shear <em>S</em><sub>0</sub> and local rank constancy of <em>G</em>(<em>u</em>), with explicit rank-5 and rank-4 sharpness controls.</p>
+<p>Read the full 22-page paper on <a href="https://hexagonmath.org/2612.04867v1">HexagonMath (2612.04867v1)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.04867v1">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>Seven core theorems from the paper are formalized in Lean&nbsp;4.36 with Mathlib (55 modules, zero <code>sorry</code>, standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> only) and registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000118&amp;version=1">Palomar Registry (PALOMAR-2026-12-19-000118)</a>, cross-checked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against <a href="https://github.com/kejace/fkn-5d-linearizability/blob/main/Challenge.lean"><code>Challenge.lean</code></a>:</p>
+<ul class="theorems">
+<li>Theorem 1.4 (definite-symbol connected GT linearisation, <em>d</em> &ge; 5): <code>FKNChallenge.thm1_1_gt_linearizes_connected</code></li>
+<li>Theorem 1.5(i) (local definite-symbol two-flat trichotomy, <em>n</em> &ge; 4): <code>FKNChallenge.thm1_2_twoFlat_local_trichotomy</code></li>
+<li>Theorem 1.7(ii) (explicit non-flat analytic solution on every canonical real orbit): <code>FKNChallenge.thm1_3_real_orbit_analytic_nonflat</code></li>
+<li>Theorem 1.7(ii) &amp; Lemma 2.3(ii) (real determinant orbit classification &amp; realization): <code>FKNChallenge.thm1_4_real_orbit_classification</code>, <code>FKNChallenge.thm1_4_canonical_presentation_exists</code></li>
+<li>Theorem 1.8 (raw-<em>C</em><sup>3</sup> degenerate-symbol shear linearisation &amp; local rank constancy, rank <em>G</em>(<em>p</em>) &ge; 5): <code>FKNChallenge.thm1_5_degenerate_gt_linearizable_germ</code>, <code>FKNChallenge.thm1_5_degenerate_rank_locally_constant_germ</code></li>
+</ul>
+
+<hr>
+
+<section id="playground" aria-label="Interactive playgrounds">
+
+  <section class="viz-block" id="viz-fkn-trichotomy">
+    <h2>Interactive Figure 1 &middot; The Two-Flat Cayley Trichotomy &amp; Gibbons&ndash;Tsarev Residual (Thms 1.4 &amp; 1.5)</h2>
+    <p class="viz-sub">Every normalised two-flat germ in dimension <em>n</em> &ge; 4 is governed by one real cubic parameter <em>c</em>: on diagonal eigenvalue slices, &lambda;<sub>1</sub> + &lambda;<sub>2</sub> + &lambda;<sub>3</sub> + <em>c</em> &lambda;<sub>1</sub>&lambda;<sub>2</sub>&lambda;<sub>3</sub> = 0. Drag <em>c</em> across zero (or drag the 3D surface to orbit) to compare the conjugate Cayley branch (<em>c</em> &lt; 0), the unique flat trace hyperplane (<em>c</em> = 0), and the split determinant branch (<em>c</em> &gt; 0) with its hyperbolic blow-up locus.</p>
+    <div class="viz-controls">
+      <span class="viz-control">
+        <label for="fkn-c-slider">Cubic parameter <em>c</em></label>
+        <input id="fkn-c-slider" type="range" min="-1.6" max="1.6" step="0.02" value="0">
+        <span class="viz-val" id="fkn-c-val">+0.00</span>
+      </span>
+      <span class="viz-pills">
+        <button type="button" class="viz-pill" data-fkn-c="-1.2">c = &minus;1.2 (Conjugate)</button>
+        <button type="button" class="viz-pill" data-fkn-c="0">c = 0 (Trace Plane)</button>
+        <button type="button" class="viz-pill" data-fkn-c="1.2">c = +1.2 (Split Det)</button>
+      </span>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-stage">
+        <canvas aria-label="3D eigenvalue slice of the two-flat Cayley pencil"></canvas>
+        <span class="viz-stage-hint">Drag to rotate</span>
+      </div>
+      <div class="viz-side">
+        <div class="viz-metric">
+          <div class="k">Active Normal Form (Thm 1.5)</div>
+          <div style="margin:4px 0 6px"><span class="viz-badge ok" id="fkn-branch-badge">c = 0 &middot; Flat Trace Hyperplane</span></div>
+          <div class="v" id="fkn-branch-eq">tr(U) = 0</div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Gibbons&ndash;Tsarev 3-Null-Vector Residual (Thm 1.4)</div>
+          <div class="v" id="fkn-gt-val">|E_model| = 0.0000</div>
+          <div class="viz-bar-track"><div class="viz-bar-fill" id="fkn-gt-bar" style="width:2%"></div></div>
+          <div style="margin-top:8px"><span class="viz-badge ok" id="fkn-gt-status">GT PASSES (linearisable)</span></div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Why d &ge; 5 Forces c = 0</div>
+          <div class="viz-note">Unlike 4D (where the space of isotropic 2-planes splits into &alpha;- and &beta;-rulings), OG(2, <em>d</em>) is irreducible for <em>d</em> &ge; 5, forcing two-flatness and evaluating the model residual to &minus;<em>c rs</em> = 0.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="viz-block" id="viz-fkn-orbits">
+    <h2>Interactive Figure 2 &middot; Real-Form Orbit Atlas &amp; Deforming Symbol Null Cone (Thms 1.6 &amp; 1.7)</h2>
+    <p class="viz-sub">Select dimension <em>n</em> and any canonical real determinant orbit to inspect the parity jump in orbit count (&lfloor;<em>n</em>/2&rfloor; + 2 odd vs. <em>n</em>/2 + 3 even) and scrub along the explicit harmonic cubic solution <em>u</em>(<em>a</em>, <em>b</em>) = <em>a</em><sup>3</sup>/6 &minus; <em>ab</em><sup>2</sup>/2 to watch the characteristic null cone {&xi;<sup>&top;</sup><em>G</em>(<em>D</em><sup>2</sup><em>u</em>)&xi; = 0} deform while maintaining non-Ricci Weyl curvature.</p>
+    <div class="viz-controls">
+      <span class="viz-control"><label>Dimension</label><span class="viz-pills" id="fkn-dim-pills"></span></span>
+      <span class="viz-control">
+        <label for="fkn-t-slider">Solution point <em>a</em></label>
+        <input id="fkn-t-slider" type="range" min="-0.85" max="0.85" step="0.02" value="0.45">
+        <span class="viz-val" id="fkn-t-val">0.45</span>
+      </span>
+    </div>
+    <div class="viz-controls">
+      <span class="viz-control"><label>Canonical real orbit</label><span class="viz-pills" id="fkn-orbit-pills"></span></span>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-stage">
+        <canvas aria-label="3D characteristic null cone slice along the explicit harmonic cubic solution"></canvas>
+        <span class="viz-stage-hint">Drag to rotate</span>
+      </div>
+      <div class="viz-side">
+        <div class="viz-metric">
+          <div class="k">Real Orbit Census (Thm 1.7)</div>
+          <div class="v" id="fkn-orbit-count"></div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Selected Real Form Presentation</div>
+          <div class="v" id="fkn-orbit-sig"></div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Conformal / Weyl Curvature Obstruction (Thm 1.7)</div>
+          <div class="v" id="fkn-curv-val"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1 &middot; Introduction:</strong> Core invariants, two-flatness, formal Gibbons&ndash;Tsarev compatibility, and Theorems 1.4&ndash;1.8.</li>
+<li><strong>&sect;2 &middot; Lagrangian Grassmannian geometry and real forms:</strong> Pl&uuml;cker hyperplane sections of LG(<em>n</em>, 2<em>n</em>), real descent, and exact classification of real forms of {det <em>U</em> = 1}.</li>
+<li><strong>&sect;3 &middot; Finite-type prolongation of two-flat germs:</strong> Dimension 1 first prolongation and vanishing second prolongation yielding the Cayley normal form <em>P</em><sub><em>c</em>,<em>J</em></sub>(<em>U</em>) = 0 (Theorem 1.5).</li>
+<li><strong>&sect;4 &middot; Conformal-flatness criterion and real-form curvature obstructions:</strong> Extending Theorem 4 of Ferapontov&ndash;Kruglikov&ndash;Novikov to all <em>n</em> &ge; 4 (Theorems 1.6 and 1.7).</li>
+<li><strong>&sect;5 &middot; Direct Gibbons&ndash;Tsarev linearisability for all <em>d</em> &ge; 5:</strong> Double-pole factorisation, irreducibility of OG(2, <em>d</em>), and model residual &minus;<em>c rs</em> = 0 (Theorem 1.4).</li>
+<li><strong>&sect;6 &middot; Four-dimensional contrast and computational cross-checks:</strong> The <em>d</em> = 4 chiral splitting versus <em>d</em> &ge; 5 irreducibility, plus sparse 5D SMA screening.</li>
+<li><strong>&sect;7 &middot; Unqualified raw-<em>C</em><sup>3</sup> degenerate-symbol linearisation (rank <em>G</em> &ge; 5):</strong> Inverse-free Riccati integration, constant symmetric shear linearisation, local rank constancy, and rank-5 / rank-4 sharpness controls (Theorem 1.8).</li>
+<li><strong>&sect;8 &middot; Open problems:</strong> Low-rank degenerate regime (rank <em>G</em> &le; 4), four-dimensional algebraic prolongation, and general quasilinear travelling-wave inheritance.</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/fkn-5d-linearizability">github.com/kejace/fkn-5d-linearizability</a></address></footer>
+<script src="fkn5d-viz.js"></script>
+</body>
+</html>
