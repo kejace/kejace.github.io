@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Exact Waring rank of even-degree elementary symmetric polynomials</title>
+<meta name="description" content="Paper, Lean 4 formalization, and interactive playground for the exact Waring rank of all even-degree elementary symmetric polynomials and exact complex quartic border rank.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../fkn-5d-linearizability/viz.css">
+<style>
+  .waring-pt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--ink);
+    word-break: break-word;
+    margin-top: 4px;
+  }
+  .waring-stage canvas {
+    height: 370px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>Exact Waring rank of even-degree elementary symmetric polynomials</h1>
+<p class="author">Kristoffer Josefsson, 14 December 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.04922">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04922">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000076&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/waring-rank-esymm4">Lean source</a> | <a href="#playground">Playground</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>Let <em>K</em> be a field of characteristic zero, and let &sigma;<sub><em>d</em>,<em>n</em></sub>(<em>x</em><sub>0</sub>,&hellip;,<em>x</em><sub><em>n</em>&minus;1</sub>) &isin; <em>K</em>[<em>x</em><sub>0</sub>,&hellip;,<em>x</em><sub><em>n</em>&minus;1</sub>] denote the degree-<em>d</em> elementary symmetric polynomial in <em>n</em> variables. We determine the exact weighted Waring rank of &sigma;<sub>2<em>k</em>,<em>n</em></sub> for every integer <em>k</em> &ge; 2 and every <em>n</em> &ge; 2<em>k</em>:</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.05rem;">rank<sub><em>K</em></sub>(&sigma;<sub>2<em>k</em>,<em>n</em></sub>) = C(<em>n</em>, <em>k</em>) + 2 &sum;<sub><em>i</em>=0</sub><sup><em>k</em>&minus;2</sup> C(<em>n</em>&minus;1, <em>i</em>) = &sum;<sub><em>r</em>=0</sub><sup><em>k</em></sup> C(<em>n</em>, <em>r</em>) &minus; C(<em>n</em>&minus;1, <em>k</em>&minus;1).</p>
+<p>Over &#8450; (and over any algebraically closed field of characteristic zero), the same value gives the standard unweighted Waring rank. In particular, rank<sub><em>K</em></sub>(&sigma;<sub>4,<em>n</em></sub>) = C(<em>n</em>, 2) + 2 for all <em>n</em> &ge; 4 and rank<sub><em>K</em></sub>(&sigma;<sub>6,<em>n</em></sub>) = C(<em>n</em>, 3) + 2<em>n</em> for all <em>n</em> &ge; 6. For the lower bound we combine the invertibility of the Kneser disjointness matrix with a middle-catalecticant radical inequality and an avoiding-squares evaluation recursion; for the upper bound we give an elementary Pascal-pushforward verification of an asymmetric rational decomposition without formal power series. We further prove by an elementary two-sided bordered flattening and unit-sphere compactness argument that the complex border Waring rank of the quartic equals its Waring rank: <u>rank</u><sub>&#8450;</sub>(&sigma;<sub>4,<em>n</em></sub>) = C(<em>n</em>, 2) + 2 for every <em>n</em> &ge; 4.</p>
+<p>Read the full 11-page paper on <a href="https://hexagonmath.org/2612.04922">HexagonMath (2612.04922)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.04922">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>Every theorem in the paper is formalized in Lean&nbsp;4.36 from Mathlib alone (zero <code>sorry</code>, zero reflected computation certificates, standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> only) and registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000076&amp;version=1">Palomar Registry (PALOMAR-2026-12-20-000076)</a>, independently rechecked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against <a href="https://github.com/kejace/waring-rank-esymm4/blob/main/Challenge.lean"><code>Challenge.lean</code></a>:</p>
+<ul class="theorems">
+<li>Theorem 1.1 (exact weighted Waring rank for all <em>k</em> &ge; 2, <em>n</em> &ge; 2<em>k</em>): <code>exactWaringRank_esymm_even</code></li>
+<li>Corollary 1.2 (exact unweighted complex Waring rank): <code>exactWaringRank_esymm_even_complex</code></li>
+<li>Corollaries 1.3&ndash;1.5 (quartic &amp; sextic exact ranks): <code>exactWaringRank_esymm_four</code>, <code>exactWaringRank_esymm_four_complex</code>, <code>exactWaringRank_esymm_six</code></li>
+<li>Theorem 1.6 (exact complex quartic border Waring rank): <code>exactBorderWaringRank_esymm_four_complex</code></li>
+</ul>
+
+<hr>
+
+<section id="playground" aria-label="Interactive playground">
+  <section class="viz-block" id="viz-waring">
+    <h2>Interactive Figure &middot; Asymmetric Weight Spectrum &amp; Exact <code>BigInt</code> Waring Verifier</h2>
+    <p class="viz-sub">Explore the minimal asymmetric Waring decomposition 2<sup>2<em>k</em></sup>(2<em>k</em>)!&thinsp;&sigma;<sub>2<em>k</em>,<em>n</em></sub>(<em>x</em>) = &sum;<sub><em>s</em>&isin;{&plusmn;1}<sup><em>m</em></sup></sub> <em>W</em><sub><em>k</em>,<em>m</em></sub>(<em>w</em>(<em>s</em>))(2<em>x</em><sub>0</sub> + &sum;<sub><em>i</em>=1</sub><sup><em>m</em></sup> <em>s</em><sub><em>i</em></sub><em>x</em><sub><em>i</em></sub>)<sup>2<em>k</em></sup> (with <em>m</em> = <em>n</em> &minus; 1). Top: integer weights <em>W</em><sub><em>k</em>,<em>m</em></sub>(<em>w</em>) by Hamming weight <em>w</em>, showing the zero-weight gap in the sign cube that saves C(<em>n</em>&minus;1, <em>k</em>&minus;1) terms over Lee&rsquo;s symmetric sum. Bottom: exact rank <em>U</em>(<em>n</em>,<em>k</em>) compared against Lee&rsquo;s bounds and the middle catalecticant C(<em>n</em>,<em>k</em>).</p>
+    <div class="viz-controls">
+      <span class="viz-control">
+        <label>Degree 2<em>k</em>:</label>
+        <span class="viz-pills">
+          <button type="button" class="viz-pill" data-k="2" aria-pressed="true">k = 2 (quartic &sigma;<sub>4,n</sub>)</button>
+          <button type="button" class="viz-pill" data-k="3" aria-pressed="false">k = 3 (sextic &sigma;<sub>6,n</sub>)</button>
+          <button type="button" class="viz-pill" data-k="4" aria-pressed="false">k = 4 (octic &sigma;<sub>8,n</sub>)</button>
+        </span>
+      </span>
+      <span class="viz-control">
+        <label for="waring-n">Variables <em>n</em>:</label>
+        <input type="range" id="waring-n" min="4" max="10" step="1" value="6">
+        <span class="viz-val" id="waring-n-val">n = 6</span>
+      </span>
+      <span class="viz-pills">
+        <button type="button" class="viz-pill" id="waring-rand">Random integer x &isin; &#8484;<sup>n</sup></button>
+      </span>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-stage waring-stage">
+        <canvas id="waring-canvas" aria-label="Weight spectrum of the asymmetric Waring decomposition and rank comparison chart"></canvas>
+        <span class="viz-stage-hint" id="waring-hint">Click a bar to inspect Hamming layer w</span>
+      </div>
+      <div class="viz-side">
+        <div class="viz-metric">
+          <div class="k">Exact Waring Rank U(n, k)</div>
+          <div class="v" id="w-exact">17</div>
+          <div class="viz-note" id="w-border">Complex border rank <u>rank</u><sub>&#8450;</sub>(&sigma;<sub>4,6</sub>) = 17</div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Bounds Comparison</div>
+          <div class="viz-note" id="w-bounds"></div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Selected Hamming Layer</div>
+          <div class="viz-note" id="w-layer">Click any bar on the top chart to inspect its layer weight W<sub>k,m</sub>(w) and count C(m, w).</div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Exact BigInt Identity Check</div>
+          <div style="margin-top:4px"><span class="viz-badge ok" id="w-check-badge">RESIDUAL = 0</span></div>
+          <div class="waring-pt" id="w-point"></div>
+          <div class="viz-note" id="w-eval"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1 &middot; Introduction &amp; comparison table:</strong> Background on Lee&rsquo;s odd-degree exact rank and even-degree bounds, statement of Theorems 1.1 and 1.6, and exact values for quartics and sextics.</li>
+<li><strong>&sect;2 &middot; All-even-degree lower bound:</strong> Inclusion&ndash;exclusion invertibility of the Kneser disjointness matrix, middle-catalecticant radical inequality, and avoiding-squares evaluation recursion yielding rank<sub><em>K</em></sub>(&sigma;<sub>2<em>k</em>,<em>n</em></sub>) &ge; <em>U</em>(<em>n</em>,<em>k</em>).</li>
+<li><strong>&sect;3 &middot; All-even-degree upper bound by Pascal pushforward:</strong> Elementary recurrence <em>W</em><sub><em>k</em>,<em>m</em>+1</sub>(<em>w</em>) + <em>W</em><sub><em>k</em>,<em>m</em>+1</sub>(<em>w</em>+1) = <em>W</em><sub><em>k</em>,<em>m</em></sub>(<em>w</em>) and character-moment induction verifying the <em>U</em>(<em>n</em>,<em>k</em>)-term rational decomposition without formal power series.</li>
+<li><strong>&sect;4 &middot; Exact complex quartic border rank:</strong> Two-sided bordered flattening of size (C(<em>n</em>,2) + 2) &times; (C(<em>n</em>,2) + 2) and unit-sphere compactness proving <u>rank</u><sub>&#8450;</sub>(&sigma;<sub>4,<em>n</em></sub>) = C(<em>n</em>,2) + 2 for every <em>n</em> &ge; 4.</li>
+<li><strong>&sect;5 &middot; Literature search, provenance, and formal verification:</strong> Attribution of prior bounds and summary of the multi-kernel Lean&nbsp;4.36 verification.</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/waring-rank-esymm4">github.com/kejace/waring-rank-esymm4</a></address></footer>
+<script src="waring-viz.js"></script>
+</body>
+</html>
