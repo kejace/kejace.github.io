@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Algebraic prolongation of integrable four-dimensional symplectic Monge&ndash;Amp&egrave;re equations</title>
+<meta name="description" content="Paper and Lean 4 formalization deriving the six Doubrov-Ferapontov normal forms of integrable 4D symplectic Monge-Ampere equations via binary quartics, Petrov types, and algebraic prolongation.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<style>
+  .back-link { margin: 0.4rem 0 0; font-size: 0.9rem; }
+</style>
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>Algebraic prolongation of integrable four-dimensional symplectic Monge&ndash;Amp&egrave;re equations</h1>
+<p class="author">Kristoffer Josefsson, 14 December 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.05018">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.05018">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000143&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/sma4d-classification">Lean source</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>A symplectic Monge&ndash;Amp&egrave;re equation in four independent variables is a hyperplane section <em>X</em> of the Lagrangian Grassmannian LG(4, 8) in its Pl&uuml;cker embedding into &#8473;<sup>41</sup>, and Doubrov and Ferapontov showed that the nondegenerate integrable ones form six Sp(8, &#8450;)-classes: the linear wave, second, modified and first heavenly, Husain, and general heavenly equations. We give a direct, computer-free algebraic derivation of this classification by fourth-order prolongation of the three-phase Gibbons&ndash;Tsarev test.</p>
+<p>At a nondegenerate point the symbol identifies &#8450;<sup>4</sup> with <em>S</em> &otimes; <em>S</em>&prime;, and the 20-dimensional space of quadratic minor forms splits into two binary-quartic half-Weyl modules plus a 10-dimensional shear space. At second order, the test forces one binary quartic to vanish, leaving a pure half-Weyl 2-jet <em>W</em><sub><em>M</em></sub> with <em>M</em> &isin; <em>S</em><sup>4</sup><em>S</em>&prime;*. At third and fourth order, binary-quartic identities and Cayley&ndash;Hamilton uniquely force the cubic and quartic terms to be &minus;&frac14;<em>I</em>(<em>M</em>)<em>e</em><sub>3</sub>(<em>G</em><sub>0</sub><em>U</em>) and &minus;<em>J</em>(<em>M</em>) det <em>U</em>, where <em>I</em> and <em>J</em> are the classical invariants of <em>M</em>. We then prove that the stabiliser of an integrable <em>X</em> acts transitively on its nondegenerate locus, so the GL<sub>2</sub>(&#8450;)-orbit of <em>M</em> is a complete invariant: the six normal forms are exactly the six Petrov types <em>O</em>, <em>N</em>, <em>III</em>, <em>D</em>, <em>II</em>, <em>I</em>, with symmetry dimensions 16, 14, 13, 13, 12, 12 in &#120112;&#120109;(8, &#8450;).</p>
+<p>Read the full 20-page paper on <a href="https://hexagonmath.org/2612.05018">HexagonMath (2612.05018)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.05018">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>The main algebraic prolongation, homogeneity, symmetry-dimension, and six-family realization and classification theorems are formalized in Lean&nbsp;4.36 with Mathlib over an arbitrary algebraically closed field of characteristic zero (zero <code>sorry</code>, standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> only) and registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000143&amp;version=1">Palomar Registry (PALOMAR-2026-12-20-000143)</a>, independently rechecked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against <a href="https://github.com/kejace/sma4d-classification/blob/main/Challenge.lean"><code>Challenge.lean</code></a>:</p>
+<ul class="theorems">
+<li>Theorem 1.1 (universal binary-quartic normal form <em>F</em><sub><em>M</em></sub>): <code>thm_1_1_prolongation_normal_form</code></li>
+<li>Theorem 1.2 (homogeneity, GL<sub>2</sub>-orbit completeness, &amp; Lie symmetry dimensions): <code>thm_1_2_homogeneity_and_invariant</code>, <code>thm_1_2_lie_symmetry_dimension</code></li>
+<li>Theorem 1.3 (unconditional realization &amp; classification into the six Doubrov&ndash;Ferapontov normal forms): <code>thm_1_3_six_df_realization</code>, <code>thm_1_3_six_df_classification</code></li>
+<li>Proposition 8.2 (explicit &#120112;&#120109;(8) cone symmetries): <code>prop_8_2_explicit_cone_symmetries</code></li>
+</ul>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1&ndash;&sect;2 &middot; Spinor setup &amp; Pl&uuml;cker decomposition:</strong> Hyperplane sections of LG(4, 8), spinor splitting &#8450;<sup>4</sup> = <em>S</em> &otimes; <em>S</em>&prime;, and the 1 + 10 + (5 + 5 + 10) + 10 + 1 decomposition of primitive 4-forms.</li>
+<li><strong>&sect;3&ndash;&sect;5 &middot; Second-, third-, and fourth-order prolongation:</strong> Half-Weyl selection, binary-quartic cubic identity forcing &minus;&frac14;<em>I</em>(<em>M</em>)<em>e</em><sub>3</sub>(<em>G</em><sub>0</sub><em>U</em>), and Cayley&ndash;Hamilton forcing &minus;<em>J</em>(<em>M</em>) det <em>U</em>.</li>
+<li><strong>&sect;6&ndash;&sect;7 &middot; Transitivity, Petrov dictionary, &amp; the six normal forms:</strong> Transitivity of Stab(<em>X</em><sub><em>M</em></sub>) on the nondegenerate locus, completeness of the GL<sub>2</sub>(&#8450;)-orbit, symmetry dimensions 12 + dim stab<sub>gl<sub>2</sub></sub>(<em>M</em>), and explicit correspondence with all six Doubrov&ndash;Ferapontov equations.</li>
+<li><strong>&sect;8 &middot; Explicit cone symmetries &amp; models:</strong> Explicit &#120112;&#120109;(8, &#8450;) cone generators and projective models of the six hyperplane sections.</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/sma4d-classification">github.com/kejace/sma4d-classification</a></address></footer>
+</body>
+</html>
