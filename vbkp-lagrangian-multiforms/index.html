@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP</title>
+<meta name="description" content="Paper, Lean 4 formalization, and interactive playground for ansatz-free local rigidity of eight-point discrete BKP Lagrangian 3-forms, four-cube KP uniqueness, and variational classification across five consistent cube families.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../fkn-5d-linearizability/viz.css">
+<style>
+  body.home .viz-pill.danger[aria-pressed="true"] {
+    background: var(--hl);
+    border-color: var(--hl);
+    color: #ffffff;
+  }
+</style>
+</head>
+<body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
+<main id="content" class="site-main">
+<p class="back-link"><a href="../">&larr; All papers</a></p>
+<h1>Local rigidity of eight-point BKP multiforms and uniqueness for lattice KP: a variational classification of consistent cube equations</h1>
+<p class="author">Kristoffer Josefsson, 2026</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.04872">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04872">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000309&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/vbkp-lagrangian-multiforms">Lean source</a> | <a href="#playground">Playground</a> ]</p>
+<hr>
+
+<h2>Abstract</h2>
+<p>We study local holomorphic single-field Lagrangian 3-forms for the eight-point discrete BKP (Miwa) equation, the six-point discrete KP (octahedron) equation, and five standard families of four-dimensionally consistent multiaffine three-cube equations over &#8450;, without any polynomial, rational, or logarithmic ansatz.</p>
+<p>For the eight-point BKP equation (and every consistent system of Miwa-type quadrics), we establish rigidity under three local variational tests: (1) near every torus point of the smooth 11-dimensional main chart of the four-cube variety <em>V</em>&deg;<sub>BKP</sub> &sub; &#8450;<sup>16</sup>, every holomorphic eight-point 3-form satisfying the sixteen ambient corner equations is trivial; (2) near any constant regular solution on &#8484;<sup>3</sup>, every autonomous holomorphic eight-point density whose 27-point planar Euler&ndash;Lagrange equation vanishes on the local 19-dimensional three-dimensional solution germ is a three-dimensional total divergence plus a constant plus a constraint square; (3) assuming <em>only</em> on-shell closure on a nonempty Zariski-open subset <em>U</em><sub>cl</sub> &sub; <em>V</em>&deg;<sub>BKP</sub>, every holomorphic eight-point 3-form is locally exact modulo constants, and literally exact when the closure sum vanishes. For the six-point octahedron quadric, a one-dimensional cell class exists if and only if the quadric is homogeneous, and on the four-cube homogeneous KP variety every holomorphic corner solution is a unique global scalar multiple of the dilogarithm 3-form modulo exact 2-face coboundaries, constants, and constraint squares. Across all five consistent cube families, no corner-equation solution has a nonzero normalized on-shell class.</p>
+<p>Read the full 21-page paper on <a href="https://hexagonmath.org/2612.04872">HexagonMath (2612.04872)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.04872">PDF</a>.</p>
+
+<h2>Formalization</h2>
+<p>The algebraic, formal-series, and local holomorphic witness theorems are formalized in Lean&nbsp;4.36 with Mathlib (213 modules, zero <code>sorry</code>, standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> only) and registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000309&amp;version=1">Palomar Registry (PALOMAR-2026-12-19-000309)</a>, cross-checked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against <a href="https://github.com/kejace/vbkp-lagrangian-multiforms/blob/main/Challenge.lean"><code>Challenge.lean</code></a>:</p>
+<ul class="theorems">
+<li>Theorem 7.2 (single-germ holomorphic closure-only exactness at <em>a</em>*, constant closure): <code>VBKPChallenge.thm_holomorphic_conjectureH_at_star</code></li>
+<li>Theorem 7.2 (single-germ holomorphic closure-only exactness at <em>a</em>*, zero closure): <code>VBKPChallenge.thm_holomorphic_conjectureH_zero_at_star</code></li>
+<li>Proposition 3.2 (holomorphic degree-3 zero-sum four-cube off-shell stencil exactness): <code>VBKPChallenge.thm_holomorphic_stencil_exactness</code></li>
+<li>Section 2 (all 16 biholomorphic BKP star charts &amp; 64 face submersions at <em>a</em>*): <code>VBKPChallenge.thm_bkp_star_charts_at_star</code></li>
+</ul>
+
+<hr>
+
+<section id="playground" aria-label="Interactive playground">
+  <section class="viz-block" id="viz-vbkp-surface">
+    <h2>Interactive Figure &middot; Discrete Time-Surface Deformation &amp; Closure Defect <em>d</em>&#x2112;</h2>
+    <p class="viz-sub">Click any highlighted interior plaquette to push the discrete 2D time-sheet &Sigma; up across an elementary 3-cube (Shift-click to pull down) while keeping the boundary &part;&Sigma; fixed. Compare the <strong>on-shell closed KP / LNQ 3-form</strong> (exact Stokes cancellation <em>d</em>&#x2112; = 0, invariant action) with the <strong>eight-point BKP closure obstruction</strong> (nonzero defect accumulating on every pushed cube).</p>
+    <div class="viz-controls">
+      <span class="viz-pills">
+        <button type="button" class="viz-pill" data-vbkp-mode="kp" aria-pressed="true">KP / LNQ 3-form (dL = 0 on-shell)</button>
+        <button type="button" class="viz-pill danger" data-vbkp-mode="bkp" aria-pressed="false">8-Point BKP Obstruction (dL &ne; 0)</button>
+      </span>
+      <span class="viz-pills">
+        <button type="button" class="viz-pill" id="vbkp-reset">Reset Flat &Sigma;<sub>0</sub></button>
+        <button type="button" class="viz-pill" id="vbkp-bump">Deform Surface</button>
+      </span>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-stage">
+        <canvas aria-label="Interactive discrete time-surface in Z^3 showing Lagrangian multiform closure"></canvas>
+        <span class="viz-stage-hint">Click interior tiles (Shift-click &darr;)</span>
+      </div>
+      <div class="viz-side">
+        <div class="viz-metric">
+          <div class="k">Closure Status</div>
+          <div style="margin-top:4px"><span class="viz-badge ok" id="vbkp-badge">dL = 0</span></div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Flat Reference Action S[&Sigma;<sub>0</sub>]</div>
+          <div class="v" id="vbkp-base-action">0.000000</div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Deformed Surface Action S[&Sigma;]</div>
+          <div class="v" id="vbkp-action">0.000000</div>
+        </div>
+        <div class="viz-metric">
+          <div class="k">Net Closure Defect S[&Sigma;] &minus; S[&Sigma;<sub>0</sub>] = &sum; d&#x2112;</div>
+          <div class="v" id="vbkp-defect">+0.000000</div>
+          <div class="viz-note" id="vbkp-pushed">0 elementary 3-cube(s) traversed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<hr>
+
+<h2>Paper outline</h2>
+<ul class="outline-list">
+<li><strong>&sect;1&ndash;&sect;3 &middot; Cube varieties, star charts, and stencil exactness:</strong> Combinatorics of the three-cube and four-cube, five consistent cube families, Pfaffian star charts, and holomorphic four-cube off-shell stencil exactness (Proposition 3.2).</li>
+<li><strong>&sect;4&ndash;&sect;5 &middot; Cell separation and universal symbol lemma:</strong> Separating both the 16 four-cube corner equations and the 27-point strictly 3D planar Euler&ndash;Lagrange equation onto single cubes, reducing all-orders rigidity to a finite degree-2 check and first-order cell obstruction matrix Ob(<em>H</em>).</li>
+<li><strong>&sect;6 &middot; Rigidity for BKP and uniqueness for KP:</strong> Corner rigidity (Theorem 6.1), strictly 3D planar Euler&ndash;Lagrange rigidity (Theorem 6.2), octahedron cell classification, and global four-cube KP dilogarithm uniqueness (Theorem 6.3).</li>
+<li><strong>&sect;7 &middot; Closure-only rigidity for lattice BKP:</strong> Overcoming the 3D opposite-face cotangent intersection obstruction via Tor-independence (<em>I</em><sub>obs</sub> &sub; <em>J</em><sub><em>l</em></sub><sup>2</sup>), strict <em>R</em>-linearity of the projected dual first prolongation, two characteristic-0 fifth-order rank bounds, and moving-center coupled-cubic pole removal (Theorems 7.2 &amp; Proposition 7.4).</li>
+<li><strong>&sect;8&ndash;&sect;9 &middot; Variational classification &amp; open problems:</strong> Elimination of nonzero normalized on-shell classes across all five consistent cube families, explicit diagonal 8 &times; 8 gluing for edge quadrics, and open directions.</li>
+</ul>
+
+</main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/vbkp-lagrangian-multiforms">github.com/kejace/vbkp-lagrangian-multiforms</a></address></footer>
+<script src="vbkp-viz.js"></script>
+</body>
+</html>
