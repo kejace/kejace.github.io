@@ -16,12 +16,12 @@
 <p class="back-link"><a href="../">&larr; All papers</a></p>
 <h1>The maximal rank of a 4 &times; 4 &times; 4 tensor is eight</h1>
 <p class="author">Kristoffer Josefsson, 14 December 2026</p>
-<p class="links">[ <a href="https://hexagonmath.org/2612.04416v1">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04416v1">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000149&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/maxrank-444">Lean source</a> | <a href="#playground">Playgrounds</a> ]</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.04416">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04416">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000149&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/maxrank-444">Lean source</a> | <a href="#playground">Playgrounds</a> ]</p>
 <hr>
 
 <h2>Abstract</h2>
 <p>The maximal rank of a 4&nbsp;&times;&nbsp;4&nbsp;&times;&nbsp;4 tensor over an algebraically closed field of characteristic zero is eight, one more than the generic rank. Exterior multiplication on two generators attains the bound. For the upper bound we show that every four-dimensional matrix space lies in the span of eight rank-one matrices. The main construction uses a rank-one perturbation of a cyclic slice to obtain five terms. A binary Pfaffian selects a plane on which a residual pencil can be reduced to three terms. When the plane contains no cyclic vector, the determinant surface supplies a different decomposition. Over &#8477;, we also prove that every four-slice family of realified 2&nbsp;&times;&nbsp;2 complex matrices, and every real four-dimensional matrix space in <em>M</em><sub>4</sub>(&#8477;) containing an invertible slice and preserving a real plane, has real tensor rank at most eight.</p>
-<p>Read the full 27-page paper on <a href="https://hexagonmath.org/2612.04416v1">HexagonMath (2612.04416v1)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.04416v1">PDF</a>.</p>
+<p>Read the full 27-page paper on <a href="https://hexagonmath.org/2612.04416">HexagonMath (2612.04416)</a> or directly as <a href="https://hexagonmath.org/pdf/2612.04416">PDF</a>.</p>
 
 <h2>Formalization</h2>
 <p>The complex equality MaxR<sub>&#8450;</sub>(4,&nbsp;4,&nbsp;4)&nbsp;=&nbsp;8 and the real-rank theorems of Section&nbsp;10 are formalized in Lean&nbsp;4.36 with Mathlib, with no <code>sorry</code> and only the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. The repository is registered on the <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000149&amp;version=1">Palomar Registry (PALOMAR-2026-12-18-000149)</a>, cross-checked across Lean&nbsp;4.36, <code>con-ron</code>, and <code>nanoda</code> against the self-contained specification in <a href="https://github.com/kejace/maxrank-444/blob/main/Challenge.lean"><code>Challenge.lean</code></a>.</p>
@@ -55,8 +55,8 @@
     </div>
     <div class="viz-grid">
       <div class="viz-stage">
-        <canvas id="mr444-canvas-3d" aria-label="WebGL2 copperplate determinantal quartic surface and pencil line"></canvas>
-        <span class="viz-stage-hint">WebGL2 Copperplate &middot; Drag to orbit V(f_C) &sub; &#8477;&sup3;</span>
+        <canvas id="mr444-canvas-3d" aria-label="3D determinantal quartic surface and pencil line"></canvas>
+        <span class="viz-stage-hint">Drag to orbit V(f_C) &sub; &#8477;&sup3;</span>
       </div>
       <div class="viz-stage">
         <canvas id="mr444-canvas-roots" aria-label="Complex generalized eigenvalues of the 4x4 pencil"></canvas>
