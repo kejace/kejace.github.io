@@ -5,22 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Exact Waring rank of even-degree elementary symmetric polynomials</title>
-<meta name="description" content="Paper, Lean 4 formalization, and interactive playground for the exact Waring rank of all even-degree elementary symmetric polynomials and exact complex quartic border rank.">
+<meta name="description" content="Paper and Lean 4 formalization for the exact Waring rank of all even-degree elementary symmetric polynomials and exact complex quartic border rank.">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../home.css">
-<link rel="stylesheet" href="../fkn-5d-linearizability/viz.css">
 <style>
-  .waring-pt {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.8rem;
-    color: var(--ink);
-    word-break: break-word;
-    margin-top: 4px;
-  }
-  .waring-stage canvas {
-    height: 370px;
-    cursor: pointer;
-  }
+  .back-link { margin: 0.4rem 0 0; font-size: 0.9rem; }
 </style>
 </head>
 <body class="home">
@@ -29,7 +18,7 @@
 <p class="back-link"><a href="../">&larr; All papers</a></p>
 <h1>Exact Waring rank of even-degree elementary symmetric polynomials</h1>
 <p class="author">Kristoffer Josefsson, 14 December 2026</p>
-<p class="links">[ <a href="https://hexagonmath.org/2612.04922">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04922">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000076&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/waring-rank-esymm4">Lean source</a> | <a href="#playground">Playground</a> ]</p>
+<p class="links">[ <a href="https://hexagonmath.org/2612.04922">Paper (HexagonMath)</a> | <a href="https://hexagonmath.org/pdf/2612.04922">PDF</a> | <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000076&amp;version=1">Palomar</a> | <a href="https://github.com/kejace/waring-rank-esymm4">Lean source</a> ]</p>
 <hr>
 
 <h2>Abstract</h2>
@@ -49,60 +38,6 @@
 
 <hr>
 
-<section id="playground" aria-label="Interactive playground">
-  <section class="viz-block" id="viz-waring">
-    <h2>Interactive Figure &middot; Asymmetric Weight Spectrum &amp; Exact <code>BigInt</code> Waring Verifier</h2>
-    <p class="viz-sub">Explore the minimal asymmetric Waring decomposition 2<sup>2<em>k</em></sup>(2<em>k</em>)!&thinsp;&sigma;<sub>2<em>k</em>,<em>n</em></sub>(<em>x</em>) = &sum;<sub><em>s</em>&isin;{&plusmn;1}<sup><em>m</em></sup></sub> <em>W</em><sub><em>k</em>,<em>m</em></sub>(<em>w</em>(<em>s</em>))(2<em>x</em><sub>0</sub> + &sum;<sub><em>i</em>=1</sub><sup><em>m</em></sup> <em>s</em><sub><em>i</em></sub><em>x</em><sub><em>i</em></sub>)<sup>2<em>k</em></sup> (with <em>m</em> = <em>n</em> &minus; 1). Top: integer weights <em>W</em><sub><em>k</em>,<em>m</em></sub>(<em>w</em>) by Hamming weight <em>w</em>, showing the zero-weight gap in the sign cube that saves C(<em>n</em>&minus;1, <em>k</em>&minus;1) terms over Lee&rsquo;s symmetric sum. Bottom: exact rank <em>U</em>(<em>n</em>,<em>k</em>) compared against Lee&rsquo;s bounds and the middle catalecticant C(<em>n</em>,<em>k</em>).</p>
-    <div class="viz-controls">
-      <span class="viz-control">
-        <label>Degree 2<em>k</em>:</label>
-        <span class="viz-pills">
-          <button type="button" class="viz-pill" data-k="2" aria-pressed="true">k = 2 (quartic &sigma;<sub>4,n</sub>)</button>
-          <button type="button" class="viz-pill" data-k="3" aria-pressed="false">k = 3 (sextic &sigma;<sub>6,n</sub>)</button>
-          <button type="button" class="viz-pill" data-k="4" aria-pressed="false">k = 4 (octic &sigma;<sub>8,n</sub>)</button>
-        </span>
-      </span>
-      <span class="viz-control">
-        <label for="waring-n">Variables <em>n</em>:</label>
-        <input type="range" id="waring-n" min="4" max="10" step="1" value="6">
-        <span class="viz-val" id="waring-n-val">n = 6</span>
-      </span>
-      <span class="viz-pills">
-        <button type="button" class="viz-pill" id="waring-rand">Random integer x &isin; &#8484;<sup>n</sup></button>
-      </span>
-    </div>
-    <div class="viz-grid">
-      <div class="viz-stage waring-stage">
-        <canvas id="waring-canvas" aria-label="Weight spectrum of the asymmetric Waring decomposition and rank comparison chart"></canvas>
-        <span class="viz-stage-hint" id="waring-hint">Click a bar to inspect Hamming layer w</span>
-      </div>
-      <div class="viz-side">
-        <div class="viz-metric">
-          <div class="k">Exact Waring Rank U(n, k)</div>
-          <div class="v" id="w-exact">17</div>
-          <div class="viz-note" id="w-border">Complex border rank <u>rank</u><sub>&#8450;</sub>(&sigma;<sub>4,6</sub>) = 17</div>
-        </div>
-        <div class="viz-metric">
-          <div class="k">Bounds Comparison</div>
-          <div class="viz-note" id="w-bounds"></div>
-        </div>
-        <div class="viz-metric">
-          <div class="k">Selected Hamming Layer</div>
-          <div class="viz-note" id="w-layer">Click any bar on the top chart to inspect its layer weight W<sub>k,m</sub>(w) and count C(m, w).</div>
-        </div>
-        <div class="viz-metric">
-          <div class="k">Exact BigInt Identity Check</div>
-          <div style="margin-top:4px"><span class="viz-badge ok" id="w-check-badge">RESIDUAL = 0</span></div>
-          <div class="waring-pt" id="w-point"></div>
-          <div class="viz-note" id="w-eval"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-</section>
-
-<hr>
-
 <h2>Paper outline</h2>
 <ul class="outline-list">
 <li><strong>&sect;1 &middot; Introduction &amp; comparison table:</strong> Background on Lee&rsquo;s odd-degree exact rank and even-degree bounds, statement of Theorems 1.1 and 1.6, and exact values for quartics and sextics.</li>
@@ -114,6 +49,5 @@
 
 </main>
 <footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; <a href="../">all papers</a> &middot; source at <a href="https://github.com/kejace/waring-rank-esymm4">github.com/kejace/waring-rank-esymm4</a></address></footer>
-<script src="waring-viz.js"></script>
 </body>
 </html>
