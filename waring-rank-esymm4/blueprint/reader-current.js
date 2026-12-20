@@ -81,8 +81,18 @@ function linkLeanHeads(map) {
   }
 }
 
+function rewriteProjectHome() {
+  for (const a of document.querySelectorAll("a.project-home:not([data-paper-home])")) {
+    a.dataset.paperHome = "1";
+    a.href = "../";
+    a.title = "Back to paper overview";
+    a.textContent = "← Paper overview";
+  }
+}
+
 function annotate() {
   scheduled = false;
+  rewriteProjectHome();
   if (declMap) {
     linkLeanHeads(declMap);
   } else {
